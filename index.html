@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>El Mundo de las Moléculas</title>
+
+  <!-- Fuente -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:#0b1020;
+      color:white;
+      line-height:1.6;
+    }
+
+    /* ---------------- NAVBAR ---------------- */
+
+    nav{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      background:rgba(0,0,0,0.7);
+      backdrop-filter:blur(10px);
+      padding:15px 50px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      z-index:1000;
+    }
+
+    nav h1{
+      color:#4fc3f7;
+      font-size:28px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:25px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#4fc3f7;
+    }
+
+    /* ---------------- HERO ---------------- */
+
+    .hero{
+      height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1532187643603-ba119ca4109e?q=80&w=1470&auto=format&fit=crop') center/cover;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+    }
+
+    .hero-content h2{
+      font-size:65px;
+      margin-bottom:20px;
+      color:#4fc3f7;
+    }
+
+    .hero-content p{
+      max-width:800px;
+      margin:auto;
+      font-size:20px;
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:30px;
+      padding:14px 35px;
+      background:#4fc3f7;
+      color:#000;
+      text-decoration:none;
+      border-radius:40px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:white;
+      transform:scale(1.05);
+    }
+
+    /* ---------------- SECCIONES ---------------- */
+
+    section{
+      padding:100px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:45px;
+      color:#4fc3f7;
+      margin-bottom:50px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:#111935;
+      border-radius:20px;
+      padding:30px;
+      transition:0.4s;
+      box-shadow:0 0 15px rgba(0,0,0,0.3);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 20px #4fc3f7;
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      color:#4fc3f7;
+    }
+
+    /* ---------------- GALERIA ---------------- */
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:20px;
+    }
+
+    .gallery img{
+      width:100%;
+      border-radius:15px;
+      height:250px;
+      object-fit:cover;
+      transition:0.4s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.05);
+    }
+
+    /* ---------------- QUIZ ---------------- */
+
+    .quiz{
+      background:#111935;
+      border-radius:20px;
+      padding:40px;
+      text-align:center;
+    }
+
+    .quiz h3{
+      margin-bottom:20px;
+      font-size:30px;
+    }
+
+    .quiz button{
+      margin-top:20px;
+      padding:12px 25px;
+      border:none;
+      border-radius:30px;
+      background:#4fc3f7;
+      cursor:pointer;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .quiz button:hover{
+      background:white;
+    }
+
+    /* ---------------- FOOTER ---------------- */
+
+    footer{
+      background:#050816;
+      padding:40px;
+      text-align:center;
+      color:#aaa;
+    }
+
+    /* ---------------- RESPONSIVE ---------------- */
+
+    @media(max-width:768px){
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      .hero-content h2{
+        font-size:45px;
+      }
+
+      .hero-content p{
+        font-size:17px;
+      }
+
+      .section-title{
+        font-size:35px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+    <h1>Moléculas</h1>
+
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#definicion">¿Qué son?</a></li>
+      <li><a href="#tipos">Tipos</a></li>
+      <li><a href="#importancia">Importancia</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero" id="inicio">
+
+    <div class="hero-content">
+
+      <h2>EL MUNDO DE LAS MOLÉCULAS</h2>
+
+      <p>
+        Descubre cómo las moléculas forman toda la materia del universo,
+        desde el agua que bebemos hasta el ADN de los seres vivos.
+      </p>
+
+      <a href="#definicion" class="btn">Explorar</a>
+
+    </div>
+
+  </section>
+
+  <!-- DEFINICION -->
+
+  <section id="definicion">
+
+    <h2 class="section-title">¿Qué son las moléculas?</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Definición</h3>
+        <p>
+          Una molécula es un conjunto de átomos unidos mediante enlaces químicos.
+          Son la unidad mínima de una sustancia.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Composición</h3>
+        <p>
+          Las moléculas pueden estar formadas por átomos iguales o diferentes,
+          como el oxígeno (O₂) o el agua (H₂O).
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Función</h3>
+        <p>
+          Permiten la existencia de la vida y participan en procesos biológicos,
+          químicos y tecnológicos.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TIPOS -->
+
+  <section id="tipos">
+
+    <h2 class="section-title">Tipos de Moléculas</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Moléculas Simples</h3>
+        <p>
+          Formadas por pocos átomos.
+          Ejemplo: O₂ y N₂.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Moléculas Compuestas</h3>
+        <p>
+          Formadas por diferentes elementos químicos.
+          Ejemplo: H₂O y CO₂.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Orgánicas</h3>
+        <p>
+          Contienen carbono y forman parte de los seres vivos.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Inorgánicas</h3>
+        <p>
+          No contienen cadenas principales de carbono.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- IMPORTANCIA -->
+
+  <section id="importancia">
+
+    <h2 class="section-title">Importancia de las Moléculas</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Biología</h3>
+        <p>
+          Forman células, proteínas y ADN fundamentales para la vida.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Medicina</h3>
+        <p>
+          Permiten desarrollar medicamentos y tratamientos.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Tecnología</h3>
+        <p>
+          Son utilizadas en nanotecnología y nuevos materiales.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Medio Ambiente</h3>
+        <p>
+          Participan en ciclos naturales y procesos climáticos.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- GALERIA -->
+
+  <section id="galeria">
+
+    <h2 class="section-title">Galería Molecular</h2>
+
+    <div class="gallery">
+
+      <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=1470&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?q=80&w=1470&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1532634993-15f421e42ec0?q=80&w=1470&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1518152006812-edab29b069ac?q=80&w=1470&auto=format&fit=crop">
+
+    </div>
+
+  </section>
+
+  <!-- QUIZ -->
+
+  <section id="quiz">
+
+    <h2 class="section-title">Mini Quiz</h2>
+
+    <div class="quiz">
+
+      <h3>¿Cuál es la fórmula química del agua?</h3>
+
+      <button onclick="respuestaCorrecta()">H₂O</button>
+
+      <button onclick="respuestaIncorrecta()">CO₂</button>
+
+      <button onclick="respuestaIncorrecta()">O₂</button>
+
+      <p id="resultado"></p>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+      Página educativa sobre moléculas | Proyecto de Ciencia y Tecnología
+    </p>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    function respuestaCorrecta(){
+      document.getElementById("resultado").innerHTML =
+      "✅ ¡Correcto! El agua está formada por H₂O.";
+    }
+
+    function respuestaIncorrecta(){
+      document.getElementById("resultado").innerHTML =
+      "❌ Respuesta incorrecta. Intenta nuevamente.";
+    }
+
+  </script>
+
+</body>
+</html>
